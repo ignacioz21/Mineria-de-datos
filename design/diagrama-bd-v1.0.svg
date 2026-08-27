@@ -1,0 +1,116 @@
+<svg viewBox="0 0 1600 1200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de base de datos v1.0 de Minería de Opiniones: cuatro colecciones de MongoDB (encuestas, mensajes, votos_reacciones, resultados_topicos) relacionadas por referencias lógicas de texto, sin claves foráneas reales.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777777"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1200" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="800" y="40" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="700" fill="#1A1A2E">Minería de Opiniones — Diagrama de base de datos v1.0</text>
+  <text x="800" y="64" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#555555">MongoDB — 4 colecciones, relacionadas por campos de texto (sin FK reales)</text>
+
+  <!-- ===================== encuestas ===================== -->
+  <rect x="40" y="90" width="650" height="220" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="365" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">encuestas</text>
+  <text x="365" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-style="italic" fill="#1565C0">colección MongoDB</text>
+  <line x1="56" y1="142" x2="674" y2="142" stroke="#1565C0" stroke-width="1"/>
+  <text x="66" y="160" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">_id: ObjectId (PK)</text>
+  <text x="66" y="177" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">wa_poll_id: string (único)</text>
+  <text x="66" y="194" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">pregunta: string</text>
+  <text x="66" y="211" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">opciones: string[]</text>
+  <text x="66" y="228" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">topico: string | null</text>
+  <text x="66" y="245" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">publicada_en: datetime</text>
+  <text x="66" y="262" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">estado: "activa" | "cerrada"</text>
+  <text x="66" y="279" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">origen: "simulador" | "whatsapp"</text>
+
+  <!-- ===================== mensajes ===================== -->
+  <rect x="910" y="90" width="650" height="290" rx="12" fill="#FFFDE7" stroke="#F9A825" stroke-width="2"/>
+  <text x="1235" y="116" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">mensajes</text>
+  <text x="1235" y="132" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-style="italic" fill="#F57F17">colección MongoDB</text>
+  <line x1="926" y1="142" x2="1544" y2="142" stroke="#F9A825" stroke-width="1"/>
+  <text x="936" y="160" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">_id: ObjectId (PK)</text>
+  <text x="936" y="177" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">wa_message_id: string (único)</text>
+  <text x="936" y="194" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">wa_from: string</text>
+  <text x="936" y="211" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">tipo: "texto" | "encuesta_respuesta"</text>
+  <text x="936" y="228" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">texto: string | null</text>
+  <text x="936" y="245" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">encuesta_id: string | null</text>
+  <text x="936" y="262" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">topico: string | null</text>
+  <text x="936" y="279" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">sentimiento: string | null</text>
+  <text x="936" y="296" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">timestamp_wa: datetime</text>
+  <text x="936" y="313" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">creado_en: datetime</text>
+  <text x="936" y="330" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">procesado: bool</text>
+  <text x="936" y="347" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">origen: "simulador" | "whatsapp"</text>
+
+  <!-- ===================== votos_reacciones ===================== -->
+  <rect x="460" y="400" width="680" height="240" rx="12" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="800" y="426" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">votos_reacciones</text>
+  <text x="800" y="442" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-style="italic" fill="#6A1B9A">colección MongoDB</text>
+  <line x1="476" y1="452" x2="1124" y2="452" stroke="#6A1B9A" stroke-width="1"/>
+  <text x="486" y="470" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">_id: ObjectId (PK)</text>
+  <text x="486" y="487" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">encuesta_id: string | null</text>
+  <text x="486" y="504" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">mensaje_id: string | null</text>
+  <text x="486" y="521" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">wa_from: string</text>
+  <text x="486" y="538" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">tipo: "voto" | "reaccion"</text>
+  <text x="486" y="555" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">valor: string</text>
+  <text x="486" y="572" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">timestamp_wa: datetime</text>
+  <text x="486" y="589" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">creado_en: datetime</text>
+  <text x="486" y="606" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">origen: "simulador" | "whatsapp"</text>
+
+  <!-- ===================== resultados_topicos ===================== -->
+  <rect x="40" y="700" width="1520" height="230" rx="12" fill="#E3F2ED" stroke="#00684A" stroke-width="2"/>
+  <text x="800" y="726" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">resultados_topicos</text>
+  <text x="800" y="742" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" font-style="italic" fill="#00684A">colección MongoDB — escrita por el pipeline ML</text>
+  <line x1="56" y1="752" x2="1544" y2="752" stroke="#00684A" stroke-width="1"/>
+  <text x="66" y="770" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">_id: ObjectId (PK)</text>
+  <text x="66" y="787" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">topico: string (clave lógica, no id)</text>
+  <text x="66" y="804" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">actualizado_en: datetime</text>
+  <text x="66" y="821" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">interes: float</text>
+  <text x="66" y="838" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">continuidad: float</text>
+  <text x="66" y="855" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">rechazo: float</text>
+  <text x="66" y="872" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">mejoras_sugeridas: [{texto, score}] (embebido)</text>
+  <text x="66" y="889" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#333333">evidencia: string[] — ids de mensajes.wa_message_id (embebido)</text>
+
+  <!-- ===================== relaciones ===================== -->
+
+  <!-- A: mensajes.encuesta_id -> encuestas.wa_poll_id -->
+  <line x1="910" y1="160" x2="690" y2="160" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="800" y="152" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#333333">mensajes.encuesta_id → encuestas.wa_poll_id (N:1)</text>
+
+  <!-- B: votos_reacciones.encuesta_id -> encuestas.wa_poll_id -->
+  <line x1="460" y1="400" x2="690" y2="305" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="500" y="365" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#333333" transform="rotate(-19 500 365)">encuesta_id (N:1)</text>
+
+  <!-- C: votos_reacciones.mensaje_id -> mensajes.wa_message_id -->
+  <line x1="1140" y1="400" x2="915" y2="375" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="1095" y="368" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#333333" transform="rotate(7 1095 368)">mensaje_id (N:1)</text>
+
+  <!-- D1: encuestas.topico -> resultados_topicos.topico (agregación ETL) -->
+  <line x1="200" y1="310" x2="200" y2="700" stroke="#777777" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowGray)"/>
+  <!-- D2: mensajes.topico -> resultados_topicos.topico (agregación ETL) -->
+  <line x1="1400" y1="380" x2="1400" y2="700" stroke="#777777" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowGray)"/>
+  <text x="200" y="510" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#555555" transform="rotate(-90 200 510)">agregación ETL: topico</text>
+  <text x="1400" y="545" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#555555" transform="rotate(-90 1400 545)">agregación ETL: topico</text>
+
+  <!-- ===================== Leyenda ===================== -->
+  <text x="40" y="962" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1A1A2E">Leyenda</text>
+
+  <line x1="40" y1="982" x2="90" y2="982" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="100" y="986" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333333">referencia lógica (campo string) — no es una FK real de MongoDB</text>
+
+  <line x1="40" y1="1007" x2="90" y2="1007" stroke="#777777" stroke-width="2" stroke-dasharray="6,5" marker-end="url(#arrowGray)"/>
+  <text x="100" y="1011" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">agregación calculada por el pipeline ETL/ML (no es una referencia directa por id)</text>
+
+  <text x="40" y="1036" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">"campo?" = opcional / nullable · "campo[]" = array (puede ser embebido, ej. mejoras_sugeridas y evidencia)</text>
+  <text x="40" y="1058" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">evidencia[] en resultados_topicos guarda ids de mensajes.wa_message_id — referencia interna, sin flecha propia en el diagrama.</text>
+
+  <rect x="40" y="1075" width="1520" height="46" rx="8" fill="none" stroke="#999999" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="60" y="1103" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">MongoDB no aplica integridad referencial: estas relaciones se resuelven en la app (ver backend/app/db/repository.py) y en el futuro pipeline ETL, no en la base de datos.</text>
+
+  <!-- Footer -->
+  <text x="800" y="1170" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#888888">Mockup generado para pegar/importar en Penpot (Ctrl+V sobre el canvas, o Import &gt; archivo SVG).</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg viewBox="0 0 1700 1160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura v1.0 de Minería de Opiniones: la comunidad de WhatsApp interactúa con la API de Meta, un servicio bot ingiere y publica mensajes, los datos se guardan en MongoDB, un pipeline batch de ML lee y escribe resultados por tópico en MongoDB, y una API backend expone esos resultados a un dashboard web.">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#777777"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1700" height="1160" fill="#FFFFFF"/>
+
+  <!-- Title -->
+  <text x="850" y="46" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1A1A2E">Minería de Opiniones — Arquitectura v1.0</text>
+  <text x="850" y="72" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#555555">Bot de WhatsApp (Meta) → Ingesta → MongoDB → Pipeline ML → API → Dashboard</text>
+
+  <!-- Row 1: Comunidad WhatsApp -->
+  <rect x="120" y="110" width="600" height="70" rx="12" fill="#E8F5E9" stroke="#2E7D32" stroke-width="2"/>
+  <text x="420" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">Comunidad de WhatsApp</text>
+  <text x="420" y="160" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">usuarios chatean y reaccionan a las encuestas del bot</text>
+
+  <!-- Gap 1 arrows -->
+  <line x1="330" y1="181" x2="330" y2="227" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">reacciones / respuestas</text>
+  <line x1="510" y1="227" x2="510" y2="181" stroke="#777777" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+  <text x="520" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">encuestas / mensajes del bot</text>
+
+  <!-- Row 2: WhatsApp Business Cloud API -->
+  <rect x="120" y="228" width="600" height="70" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="420" y="258" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">WhatsApp Business Cloud API (Meta)</text>
+  <text x="420" y="278" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">canal oficial: mensajes, encuestas (poll), reacciones, webhooks</text>
+
+  <!-- Gap 2 arrows -->
+  <line x1="330" y1="299" x2="330" y2="345" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="340" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">webhook: evento entrante</text>
+  <line x1="510" y1="345" x2="510" y2="299" stroke="#777777" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+  <text x="520" y="326" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">POST mensaje / encuesta</text>
+
+  <!-- Row 3: Servicio Bot / Ingesta -->
+  <rect x="120" y="346" width="600" height="80" rx="12" fill="#FFFDE7" stroke="#F9A825" stroke-width="2"/>
+  <text x="420" y="378" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">Servicio Bot / Ingesta</text>
+  <text x="420" y="398" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">recibe webhook → normaliza evento · genera y publica encuestas</text>
+  <text x="700" y="414" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-size="10" fill="#F57F17">Node.js / Python</text>
+
+  <!-- Gap 3 arrow -->
+  <line x1="420" y1="427" x2="420" y2="473" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="440" y="454" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">guarda evento normalizado (raw)</text>
+
+  <!-- Row 4: MongoDB -->
+  <rect x="120" y="474" width="600" height="110" rx="12" fill="#E3F2ED" stroke="#00684A" stroke-width="2"/>
+  <text x="420" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">MongoDB (NoSQL)</text>
+  <text x="420" y="518" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">colecciones:</text>
+
+  <rect x="140" y="534" width="130" height="28" rx="14" fill="#FFFFFF" stroke="#00684A" stroke-width="1.5"/>
+  <text x="205" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#00684A">mensajes</text>
+  <rect x="285" y="534" width="130" height="28" rx="14" fill="#FFFFFF" stroke="#00684A" stroke-width="1.5"/>
+  <text x="350" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#00684A">encuestas</text>
+  <rect x="430" y="534" width="130" height="28" rx="14" fill="#FFFFFF" stroke="#00684A" stroke-width="1.5"/>
+  <text x="495" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#00684A">votos_reacciones</text>
+  <rect x="575" y="534" width="125" height="28" rx="14" fill="#FFFFFF" stroke="#00684A" stroke-width="1.5"/>
+  <text x="637" y="552" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#00684A">resultados_topicos</text>
+
+  <!-- Horizontal arrows Mongo <-> Pipeline -->
+  <line x1="722" y1="505" x2="897" y2="505" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="730" y="497" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">lee datos crudos (batch/cron)</text>
+  <line x1="897" y1="555" x2="722" y2="555" stroke="#777777" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+  <text x="730" y="572" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">escribe resultados_topicos</text>
+
+  <!-- Pipeline de Análisis (side) -->
+  <rect x="900" y="474" width="680" height="340" rx="12" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/>
+  <text x="1240" y="500" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">Pipeline de Análisis (batch / cron)</text>
+
+  <rect x="930" y="518" width="620" height="70" rx="10" fill="#FFFFFF" stroke="#EF6C00" stroke-width="1.5"/>
+  <text x="1240" y="546" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1A1A2E">ETL / Limpieza</text>
+  <text x="1240" y="564" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">pandas, numpy — normaliza texto, arma dataset</text>
+
+  <line x1="1240" y1="589" x2="1240" y2="605" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="930" y="606" width="620" height="90" rx="10" fill="#FFFFFF" stroke="#EF6C00" stroke-width="1.5"/>
+  <text x="1240" y="632" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1A1A2E">Modelos ML</text>
+  <text x="1240" y="650" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">scikit-learn — clasificación de tópicos, sentimiento</text>
+  <text x="1240" y="666" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">Random Forest para relevancia / prioridad de tema</text>
+
+  <line x1="1240" y1="697" x2="1240" y2="713" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <rect x="930" y="714" width="620" height="78" rx="10" fill="#FFFFFF" stroke="#EF6C00" stroke-width="1.5"/>
+  <text x="1240" y="742" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1A1A2E">Resultados agregados por tópico</text>
+  <text x="1240" y="760" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">interés, continuidad, rechazo, mejoras — score + evidencia</text>
+
+  <!-- Gap 4 arrow (Mongo -> API) -->
+  <line x1="420" y1="585" x2="420" y2="631" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="440" y="601" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">lee resultados_topicos</text>
+  <text x="440" y="615" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">(consulta bajo demanda)</text>
+
+  <!-- Row 5: API Backend -->
+  <rect x="170" y="632" width="500" height="70" rx="12" fill="#F3E5F5" stroke="#6A1B9A" stroke-width="2"/>
+  <text x="420" y="662" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">API Backend (REST)</text>
+  <text x="420" y="682" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">expone /topicos, /estadisticas, /encuestas</text>
+  <text x="650" y="696" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-size="10" fill="#6A1B9A">Node/Express o Python/FastAPI</text>
+
+  <!-- Gap 5 arrow -->
+  <line x1="420" y1="703" x2="420" y2="749" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="440" y="730" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#333333">GET estadísticas / gráficas</text>
+
+  <!-- Row 6: Dashboard Web -->
+  <rect x="120" y="750" width="600" height="100" rx="12" fill="#E1F5FE" stroke="#0277BD" stroke-width="2"/>
+  <text x="420" y="782" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1A1A2E">Dashboard Web</text>
+  <text x="420" y="802" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">temas de mayor interés · qué seguir implementando</text>
+  <text x="420" y="818" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#555555">qué no gusta · qué se podría mejorar</text>
+  <text x="700" y="836" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-style="italic" font-size="10" fill="#0277BD">React/Vue + gráficas (charts)</text>
+
+  <!-- Legend -->
+  <text x="120" y="900" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1A1A2E">Leyenda</text>
+  <line x1="120" y1="920" x2="170" y2="920" stroke="#333333" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="180" y="924" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#333333">flujo de datos</text>
+  <line x1="120" y1="945" x2="170" y2="945" stroke="#777777" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrowGray)"/>
+  <text x="180" y="949" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">comando / petición</text>
+
+  <!-- Fuera de alcance -->
+  <rect x="900" y="890" width="680" height="190" rx="10" fill="none" stroke="#999999" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="920" y="918" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1A1A2E">Fuera de alcance — v1.0</text>
+  <text x="920" y="944" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">· Autenticación de usuarios en el dashboard</text>
+  <text x="920" y="966" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">· Despliegue / hosting definitivo (infraestructura)</text>
+  <text x="920" y="988" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">· Soporte multi-idioma</text>
+  <text x="920" y="1010" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#555555">· Moderación automática de contenido</text>
+
+  <!-- Footer -->
+  <text x="850" y="1130" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#888888">Mockup generado para pegar/importar en Penpot (Ctrl+V sobre el canvas, o Import &gt; archivo SVG).</text>
+</svg>

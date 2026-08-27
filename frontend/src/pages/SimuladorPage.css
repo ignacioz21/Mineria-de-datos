@@ -1,0 +1,129 @@
+.simulador {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.simulador__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.simulador__usuario {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+.simulador__usuario label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.simulador__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .simulador__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.simulador__col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.form--row {
+  flex-direction: row;
+  align-items: center;
+}
+.form--row input {
+  flex: 1;
+}
+
+.poll-list,
+.feed {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.poll {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+}
+
+.poll__pregunta {
+  font-weight: 600;
+  color: var(--text-h);
+  margin-bottom: 0.6rem;
+}
+
+.poll__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.poll__opcion {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+}
+.poll__opcion:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.simulador__feed {
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.feed__item {
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+}
+.feed__usuario {
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+.feed__texto {
+  margin: 0.15rem 0 0;
+  color: var(--text-h);
+}

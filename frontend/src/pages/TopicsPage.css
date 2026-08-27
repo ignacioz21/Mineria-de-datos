@@ -1,0 +1,57 @@
+.topics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.topics__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.topic-card {
+  display: block;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+}
+.topic-card:hover {
+  border-color: var(--accent-border);
+}
+
+.topic-card__scores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.5rem 0;
+}
+
+.sugerencia {
+  margin-top: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sugerencia__pregunta {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.sugerencia__opciones {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.sugerencia__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
